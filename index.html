@@ -345,22 +345,6 @@
             line-height: 1.5;
         }
 
-        .meta-stamp {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: #a1a1aa;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            display: flex;
-            gap: 1.5rem;
-        }
-
-
-
-
-
-
-
         /* Project Card Buttons - Repositioned to Top-Left */
         .project-info .btn-open-gallery {
             position: absolute;
@@ -666,7 +650,10 @@
         .about-gallery-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            /* 3-column base for bento layout */
+            grid-template-areas:
+                "education experience experience"
+                "skills experience experience"
+                "achievements interests affiliations";
             gap: 2rem;
             margin-top: 5rem;
             width: 100%;
@@ -680,32 +667,69 @@
             flex-direction: column;
         }
 
-        /* Bento Spanning Rules */
-        .span-2-col {
-            grid-column: span 2;
+        .about-card-education {
+            grid-area: education;
         }
 
-        .span-2-row {
-            grid-row: span 2;
+        .about-card-experience {
+            grid-area: experience;
+        }
+
+        .about-card-skills {
+            grid-area: skills;
+        }
+
+        .about-card-achievements {
+            grid-area: achievements;
+        }
+
+        .about-card-interests {
+            grid-area: interests;
+        }
+
+        .about-card-affiliations {
+            grid-area: affiliations;
+        }
+
+        @media (min-width: 1101px) {
+            .about-card-experience .experience-list {
+                gap: 0.75rem;
+            }
+
+            .about-card-experience .experience-entry + .experience-entry {
+                padding-top: 0.75rem;
+            }
+
+            .about-card-affiliations .bio-card-content ul {
+                flex: initial;
+                justify-content: flex-start;
+                gap: 0.75rem;
+            }
         }
 
         @media (max-width: 1100px) {
             .about-gallery-grid {
                 grid-template-columns: repeat(2, 1fr);
+                grid-template-areas:
+                    "education experience"
+                    "skills experience"
+                    "achievements interests"
+                    "affiliations affiliations";
             }
 
-            .span-2-col {
-                grid-column: span 1;
+            .bio-card-skills {
+                grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 768px) {
             .about-gallery-grid {
                 grid-template-columns: 1fr;
+                grid-template-areas: none;
             }
 
-            .span-2-row {
-                grid-row: span 1;
+            .about-gallery-grid > .bio-glass-card {
+                grid-area: auto;
             }
         }
 
@@ -744,9 +768,15 @@
             flex-direction: column;
         }
 
-        .span-2-col .bio-card-content {
+        .about-card-skills .bio-card-content {
             font-size: 1.2rem;
             line-height: 1.7;
+        }
+
+        .bio-card-skills {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
         }
 
         .bio-card-content ul {
@@ -759,7 +789,7 @@
             justify-content: space-between;
         }
 
-        .about-gallery-grid>div:not(.span-2-col) .bio-card-content {
+        .about-gallery-grid > .bio-glass-card:not(.about-card-skills) .bio-card-content {
             font-size: 1rem;
             line-height: 1.7;
         }
@@ -773,6 +803,54 @@
 
         .bio-card-content li:last-child {
             border-bottom: none;
+        }
+
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .experience-entry + .experience-entry {
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .experience-heading {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            margin: 0 0 0.75rem;
+            color: #fff;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .experience-heading strong {
+            font-weight: 800;
+        }
+
+        .experience-meta {
+            color: #a1a1aa;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .bio-card-content ul.experience-bullets {
+            flex: initial;
+            display: grid;
+            justify-content: initial;
+            gap: 0.5rem;
+            margin: 0;
+            padding-left: 1.25rem;
+            list-style: disc;
+        }
+
+        .bio-card-content ul.experience-bullets li {
+            display: list-item;
+            padding: 0;
+            border: 0;
+            line-height: 1.6;
         }
 
         /* About Section */
@@ -1109,30 +1187,6 @@
         .stack-card[data-stack-pos="5"]:hover {
             filter: grayscale(100%) brightness(0.3);
             transform: translateY(70px) translateX(70px) scale(0.81);
-        }
-
-        .stack-card[data-stack-pos="6"] {
-            z-index: 4;
-            transform: translateY(90px) translateX(90px) scale(0.76);
-            opacity: 0.1;
-            filter: grayscale(100%) brightness(0.1);
-        }
-
-        .stack-card[data-stack-pos="6"]:hover {
-            filter: grayscale(100%) brightness(0.2);
-            transform: translateY(85px) translateX(85px) scale(0.77);
-        }
-
-        .stack-card[data-stack-pos="7"] {
-            z-index: 3;
-            transform: translateY(105px) translateX(105px) scale(0.72);
-            opacity: 0.05;
-            filter: grayscale(100%) brightness(0);
-        }
-
-        .stack-card[data-stack-pos="7"]:hover {
-            filter: grayscale(100%) brightness(0.1);
-            transform: translateY(100px) translateX(100px) scale(0.73);
         }
 
         .about-text {
@@ -1900,6 +1954,19 @@
         .story-meta span b {
             color: #fffaf7;
             margin-right: 0.5rem;
+        }
+
+        .story-document-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .story-document-links .btn-download-cv {
+            padding: 1rem 1.5rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
         }
 
         .story-section {
@@ -3029,12 +3096,6 @@
                 font-size: 0.85rem;
             }
 
-            .meta-stamp {
-                font-size: 0.75rem;
-                gap: 1rem;
-                flex-wrap: wrap;
-            }
-
             /* About section */
             .about-section {
                 padding: 3rem 0;
@@ -3059,31 +3120,23 @@
 
             /* Stack card offsets – tighter on small screens */
             .stack-card[data-stack-pos="1"] {
-                transform: translateY(10px) translateX(10px) scale(0.96);
+                transform: translateY(10px) translateX(6px) scale(0.96);
             }
 
             .stack-card[data-stack-pos="2"] {
-                transform: translateY(20px) translateX(20px) scale(0.92);
+                transform: translateY(20px) translateX(12px) scale(0.92);
             }
 
             .stack-card[data-stack-pos="3"] {
-                transform: translateY(30px) translateX(30px) scale(0.88);
+                transform: translateY(30px) translateX(18px) scale(0.88);
             }
 
             .stack-card[data-stack-pos="4"] {
-                transform: translateY(40px) translateX(40px) scale(0.84);
+                transform: translateY(40px) translateX(24px) scale(0.84);
             }
 
             .stack-card[data-stack-pos="5"] {
-                transform: translateY(50px) translateX(50px) scale(0.80);
-            }
-
-            .stack-card[data-stack-pos="6"] {
-                transform: translateY(60px) translateX(60px) scale(0.76);
-            }
-
-            .stack-card[data-stack-pos="7"] {
-                transform: translateY(70px) translateX(70px) scale(0.72);
+                transform: translateY(50px) translateX(30px) scale(0.80);
             }
 
             .bio-glass-card {
@@ -3106,10 +3159,19 @@
                 grid-template-columns: 1fr;
             }
 
-            .span-2-col,
-            .span-2-row {
-                grid-column: span 1;
-                grid-row: span 1;
+            .about-gallery-grid > .bio-glass-card:not(.about-card-skills) .bio-card-content {
+                font-size: 1.1rem;
+                line-height: 1.75;
+            }
+
+            .bio-card-skills {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .bio-card-content li {
+                flex-wrap: wrap;
+                gap: 0.25rem 1rem;
             }
 
             /* Folders/Archives */
@@ -3227,6 +3289,10 @@
                 border-radius: 18px;
             }
 
+            .project-title-above {
+                width: min(78vw, 700px);
+            }
+
             .project-info .btn-open-gallery {
                 top: 1rem;
                 left: 1rem;
@@ -3244,13 +3310,11 @@
                 line-height: 1.4;
             }
 
-            .meta-stamp {
-                font-size: 0.68rem;
-                gap: 0.75rem;
-            }
-
             .project-title-above h2 {
-                font-size: clamp(1.3rem, 8vw, 3rem);
+                font-size: clamp(1.1rem, 5.5vw, 2.2rem);
+                line-height: 0.95;
+                word-wrap: normal;
+                overflow-wrap: normal;
             }
 
             .about-image-stack {
@@ -3460,10 +3524,6 @@
                         <div class="project-meta-bottom">
                             <p class="meta-description">A study on the deconstruction of Picasso's Guernica, exploring
                                 cubist mass and light-punctured voids.</p>
-                            <div class="meta-stamp">
-                                <span>Made in 2025</span>
-                                <span>University of Gloucestershire</span>
-                            </div>
                         </div>
                         <button class="btn-open-gallery" data-project="1">View Project</button>
                     </div>
@@ -3474,15 +3534,11 @@
                     <div class="project-title-above">
                         <h2>The Ladbrooke Extension 2</h2>
                     </div>
-                    <img src="Ladbrooke S2/LS2 - hero.png" class="project-placeholder" style="object-fit: cover;"
+                    <img src="Ladbrooke S2/LS2 - 28.5.png" class="project-placeholder" style="object-fit: cover;"
                         alt="The Ladbrooke Extension 2 Cover">
                     <div class="project-info">
                         <div class="project-meta-bottom">
                             <p class="meta-description">A revisited hotel extension for Digbeth, reworking the original proposal with a jazz-inspired rhythm, freer formal language, and a bolder architectural response.</p>
-                            <div class="meta-stamp">
-                                <span>Made in 2026</span>
-                                <span>University of Gloucestershire</span>
-                            </div>
                         </div>
                         <button class="btn-open-gallery" data-project="3">View Project</button>
                     </div>
@@ -3497,13 +3553,7 @@
                         alt="The Well Bathhouse Cover">
                     <div class="project-info">
                         <div class="project-meta-bottom">
-                            <p class="meta-description">A schematic interior proposal engineered around physical touch,
-                                visual texture, and experiential stimuli to facilitate the teachings of MBSR and walking
-                                meditation inspired by Jon Kabat-Zinn.</p>
-                            <div class="meta-stamp">
-                                <span>Made in 2026</span>
-                                <span>University of Gloucestershire</span>
-                            </div>
+                            <p class="meta-description">A schematic interior proposal designed around touch, texture, and sensory experience to support Mindfulness-Based Stress Reduction (MBSR) and walking meditation, drawing on the teachings of Jon Kabat-Zinn.</p>
                         </div>
                         <button class="btn-open-gallery" data-project="5">View Project</button>
                     </div>
@@ -3519,10 +3569,6 @@
                     <div class="project-info">
                         <div class="project-meta-bottom">
                             <p class="meta-description">A hotel extension for Digbeth shaped by rhythm, public life, and the clarinet-inspired language of a flared bell.</p>
-                            <div class="meta-stamp">
-                                <span>Made in 2025</span>
-                                <span>University of Gloucestershire</span>
-                            </div>
                         </div>
                         <button class="btn-open-gallery" data-project="2">View Project</button>
                     </div>
@@ -3538,10 +3584,6 @@
                     <div class="project-info">
                         <div class="project-meta-bottom">
                             <p class="meta-description">A modular residential scheme for graduate students and young professionals, shaped by Park Campus's landscape, transport links, and university facilities.</p>
-                            <div class="meta-stamp">
-                                <span>Made in 2025</span>
-                                <span>University of Gloucestershire</span>
-                            </div>
                         </div>
                         <button class="btn-open-gallery" data-project="4">View Project</button>
                     </div>
@@ -3557,59 +3599,37 @@
             <div class="about-content">
                 <div class="about-image-wrapper">
                     <div class="about-image-stack" id="aboutImageStack">
-                        <!-- Extra images first (deeper in stack) -->
-                        <img src="About me/me 5 austin.JPG" class="stack-card" data-index="7" data-stack-pos="7"
-                            alt="Austin Me">
-                        <img src="About me/me 4 tate mod.jpg" class="stack-card" data-index="6" data-stack-pos="6"
-                            alt="London Tate Modern">
-                        <img src="About me/me 3 ireland.jpg" class="stack-card" data-index="5" data-stack-pos="5"
-                            alt="Ireland Football">
-                        <img src="About me/me 2.jpg" class="stack-card" data-index="4" data-stack-pos="4"
-                            alt="Personal Photo">
-                        <img src="About me/about_me_4.jpg" class="stack-card" data-index="3" data-stack-pos="3"
-                            alt="Background Portrait 3">
-                        <img src="About me/about_me_3.jpg" class="stack-card" data-index="2" data-stack-pos="2"
-                            alt="Background Portrait 2">
-                        <img src="About me/about_me_2.jpg" class="stack-card" data-index="1" data-stack-pos="1"
-                            alt="Background Portrait 1">
-                        <img src="About me/about_me_1.jpg" class="stack-card" data-index="0" data-stack-pos="0"
-                            alt="JD Worley Portrait Cover">
+                        <img src="About me/AM 6.jpg" class="stack-card" data-index="5" data-stack-pos="5"
+                            alt="On a desert hike">
+                        <img src="About me/AM 5.jpg" class="stack-card" data-index="4" data-stack-pos="4"
+                            alt="Viewing an art installation">
+                        <img src="About me/AM 4.jpg" class="stack-card" data-index="3" data-stack-pos="3"
+                            alt="Sitting on a hillside at sunset">
+                        <img src="About me/AM 3.jpg" class="stack-card" data-index="2" data-stack-pos="2"
+                            alt="Exploring a historic city garden">
+                        <img src="About me/AM 2.jpeg" class="stack-card" data-index="1" data-stack-pos="1"
+                            alt="Graduation portrait">
+                        <img src="About me/AM 1.jpg" class="stack-card" data-index="0" data-stack-pos="0"
+                            alt="Architecture studio with classmates">
                     </div>
                 </div>
                 <div class="about-text bio-glass-card">
                     <h3 class="bio-title">MY NAME IS JD WORLEY</h3>
-                    <p>Recent Architecture graduate from San Antonio, Texas, with a degree from the University of
-                        Gloucestershire. My work sits between design, craft, and construction, shaped by both formal
-                        academic study and hands-on experience on residential sites, in woodworking, and in furniture
-                        restoration.</p>
-                    <p>I am especially interested in BIM-led design, precise modelling, and the practical organization
-                        that makes collaborative architecture possible. I am drawn to design-build work that values
-                        community, material honesty, and the role of craft in everyday building.</p>
+                    <p>I hold a BA (Hons) in Architecture (RIBA Part 1, 2:1) from the University of Gloucestershire
+                        (2023–2026); my degree has been WES-evaluated. I am based in San Antonio, Texas.</p>
+                    <p>Proficient in Revit, with projects documented to 100% construction document level, including
+                        keynoted plans, wall types W11–W95, floor and lighting schedules, and egress and accessibility
+                        plans (see the Ladbrooke Extension 2 Construction Pack). My most relevant experience includes a
+                        five-month internship at WJHW (2025) and 10 months as a contractor's assistant on residential
+                        sites (2021–2022), alongside years of independent woodworking and furniture restoration.</p>
                 </div>
             </div>
 
             <!-- About Me Detail Gallery (Bento Layout) -->
             <div class="about-gallery-grid fade-in" style="transition-delay: 0.3s; padding: 0 5vw;">
 
-                <!-- Profile (Column Span 2) -->
-                <div class="bio-glass-card span-2-col">
-                    <div class="bio-card-header">
-                        <svg class="bio-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.5">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
-                        <h3 class="bio-card-title">Profile</h3>
-                    </div>
-                    <div class="bio-card-content">
-                        <p>Architecture graduate with a strong interest in BIM, modelling, and organized design processes.
-                            My background blends formal training with practical site experience, allowing me to approach
-                            projects with both a creative and construction-minded perspective.</p>
-                    </div>
-                </div>
-
                 <!-- Education (1x1) -->
-                <div class="bio-glass-card">
+                <div class="bio-glass-card about-card-education">
                     <div class="bio-card-header">
                         <svg class="bio-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.5">
@@ -3622,13 +3642,13 @@
                         <ul>
                             <li><span>BA (Hons) Architecture, RIBA Part 1</span> <span>09/2023 – 07/2026</span></li>
                             <li><span>University of Gloucestershire</span> <span>Cheltenham, England</span></li>
-                            <li><span>Second Class Honours (1st Division)</span></li>
+                            <li><span>Upper Second-Class Honours (2:1)</span></li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Experience (Row Span 2) -->
-                <div class="bio-glass-card span-2-row">
+                <!-- Experience -->
+                <div class="bio-glass-card about-card-experience">
                     <div class="bio-card-header">
                         <svg class="bio-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.5">
@@ -3638,24 +3658,53 @@
                         <h3 class="bio-card-title">Relevant Experience</h3>
                     </div>
                     <div class="bio-card-content">
-                        <ul>
-                            <li><span>Technical Design Intern</span> <span>05/2025 – 09/2025</span></li>
-                            <li style="margin-top: 0.75rem; color: #fff; font-weight: 600;">WJHW (a PMY Company)</li>
-                            <li style="margin-bottom: 1.5rem;">Modeled and coordinated AV, architectural, and theatrical lighting and rigging systems across projects in San Antonio and Dallas, while reviewing construction documentation and supporting design coordination in Revit, Bluebeam, and Fieldwire.</li>
-
-                            <li><span>Carpentry / Woodworking</span> <span>12/2024 – Present</span></li>
-                            <li style="margin-top: 0.75rem; color: #fff; font-weight: 600;">Independent</li>
-                            <li style="margin-bottom: 1.5rem;">Managed residential refurbishments and built custom wood pieces and furniture restorations, balancing design, fabrication, materials, and independent project coordination.</li>
-
-                            <li><span>Contractor's Assistant</span> <span>06/2021 – 08/2022</span></li>
-                            <li style="margin-top: 0.75rem; color: #fff; font-weight: 600;">Hands On Deck Inc.</li>
-                            <li style="margin-bottom: 0;">Worked on site across residential projects, learning structural timber framing, tools, demolition, reclamation, and practical construction methods.</li>
-                        </ul>
+                        <div class="experience-list">
+                            <div class="experience-entry">
+                                <div class="experience-heading">
+                                    <strong>Technical Design Intern</strong>
+                                    <div class="experience-meta">
+                                        WJHW (a PMY Company) | 05/2025 – 09/2025
+                                    </div>
+                                </div>
+                                <ul class="experience-bullets">
+                                    <li>Modeled/reviewed AV, architectural, and theatrical lighting and rigging systems in Revit and bluebeam for 15+ K-12 projects across Judson ISD, Comal ISD, and Northwest ISD, and others in San Antonio.</li>
+                                    <li>Completed 10+ construction administration site walkthroughs, producing field reports, punch lists, and observation notes in Fieldwire.</li>
+                                    <li>Attended 5+ in-person client page-turn meetings.</li>
+                                    <li>Reviewed construction documents and coordinated design changes in Revit and Bluebeam.</li>
+                                </ul>
+                            </div>
+                            <div class="experience-entry">
+                                <div class="experience-heading">
+                                    <strong>Carpentry and Woodworking</strong>
+                                    <div class="experience-meta">
+                                        Independent | 12/2024 – Present
+                                    </div>
+                                </div>
+                                <ul class="experience-bullets">
+                                    <li>Refurbished a residential deck (solo, pro bono) and an ADA ramp at Mariposas wine bar, plus other repairs.</li>
+                                    <li>Built a memorial bench for Rahe Bulverde Elementary School.</li>
+                                    <li>Designed, turned, and sold 20+ unique hand-turned art pieces to local buyers.</li>
+                                </ul>
+                            </div>
+                            <div class="experience-entry">
+                                <div class="experience-heading">
+                                    <strong>Contractor's Assistant</strong>
+                                    <div class="experience-meta">
+                                        Hands On Deck Inc. | 06/2021 – 08/2022
+                                    </div>
+                                </div>
+                                <ul class="experience-bullets">
+                                    <li>Worked on residential job sites: structural timber framing, demolition, and material reclamation.</li>
+                                    <li>Took field measurements and mixed and poured concrete.</li>
+                                    <li>Operated framing nailer, miter saw, circular saw, and demolition tools.</li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Skills (Column Span 2) -->
-                <div class="bio-glass-card span-2-col">
+                <!-- Skills -->
+                <div class="bio-glass-card about-card-skills">
                     <div class="bio-card-header">
                         <svg class="bio-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.5">
@@ -3665,7 +3714,7 @@
                         </svg>
                         <h3 class="bio-card-title">Skills</h3>
                     </div>
-                    <div class="bio-card-content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div class="bio-card-content bio-card-skills">
                         <div>
                             <p style="color: #fff; margin-bottom: 0.6rem; font-weight: 600;">Design &amp; BIM</p>
                             <ul>
@@ -3683,7 +3732,7 @@
                                 <li><span>Fieldwire</span></li>
                                 <li><span>Adobe / Affinity Suite</span></li>
                                 <li><span>General Carpentry</span></li>
-                                <li><span>Digital Organization</span></li>
+                                <li><span>File management / project coordination</span></li>
                                 <li><span>Public Speaking / Presentation</span></li>
                             </ul>
                         </div>
@@ -3691,7 +3740,7 @@
                 </div>
 
                 <!-- Achievements (1x1) -->
-                <div class="bio-glass-card">
+                <div class="bio-glass-card about-card-achievements">
                     <div class="bio-card-header">
                         <svg class="bio-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.5">
@@ -3716,7 +3765,7 @@
                 </div>
 
                 <!-- Interests (1x1) -->
-                <div class="bio-glass-card">
+                <div class="bio-glass-card about-card-interests">
                     <div class="bio-card-header">
                         <svg class="bio-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.5">
@@ -3740,7 +3789,7 @@
                 </div>
 
                 <!-- Affiliations (1x1) -->
-                <div class="bio-glass-card">
+                <div class="bio-glass-card about-card-affiliations">
                     <div class="bio-card-header">
                         <svg class="bio-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.5">
@@ -3777,7 +3826,7 @@
         <!-- CV Section (Transition to Contact) -->
         <section id="cv" class="cv-section fade-in">
             <div class="cv-content">
-                <a href="images/Worley_Resume_Current.pdf" target="_blank" rel="noopener noreferrer"
+                <a href="Worley_Resume.pdf" target="_blank" rel="noopener noreferrer"
                     class="btn-download-cv">
                     <svg viewBox="0 0 24 24" fill="none" class="cv-icon" stroke="currentColor" stroke-width="1.5"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -3989,7 +4038,7 @@
                     research and practice.</p>
             </div>
             <div class="footer-right">
-                <p style="font-size: 0.8rem; color: #666; letter-spacing: 0.1em; text-transform: uppercase;">@ 2026 JD
+                <p style="font-size: 0.8rem; color: #666; letter-spacing: 0.1em; text-transform: uppercase;">© 2026 JD
                     WORLEY</p>
             </div>
         </div>
@@ -4493,7 +4542,11 @@
                     location: "Digbeth, Birmingham",
                     typology: "Hotel Extension Revisited",
                     year: "2026",
-                    hero: "Ladbrooke S2/LS2 - hero.png",
+                    hero: "Ladbrooke S2/LS2 - 28.5.png",
+                    documents: [
+                        { label: "OPEN CONSTRUCTION PACK PDF", href: "Ladbrooke S2/Construction Pack - Site Copy.pdf" },
+                        { label: "OPEN STUDIO DESIGN PACK PDF", href: "Ladbrooke S2/Design Pack - Site Copy.pdf" }
+                    ],
                     accent: "#1f3650",
                     storyboard: [
                         {
@@ -4592,7 +4645,7 @@
                             title: "VISUALIZATION",
                             text: "The final visualization resolves the scheme into a clear architectural image: a hotel extension shaped by rhythm, light, and civic presence, presented as a confident and legible addition to Digbeth.",
                             image: [
-                                "Ladbrooke S2/LS2 - hero.png",
+                                "Ladbrooke S2/LS2 - 28.5.png",
                                 "Ladbrooke S2/LS2 - 26.png",
                                 "Ladbrooke S2/LS2 - 27.png",
                                 "Ladbrooke S2/LS2 - 28.png",
@@ -4691,7 +4744,7 @@
                         {
                             type: "narrative",
                             title: "SYNERGETIC BRIEF & SPATIAL PROGRAMMING",
-                            text: "Developed as an intensive two-week studio brief at the University of Gloucestershire, this project engaged in a live synergetic collaboration. Working alongside an industry colleague actively designing for luxury wellness brand 'The Well', our studio provided schematic interior concepts. The programmatic strategy arranges functions—from arrival lockers and ritual showers to warm laconiums, dry saunas, and dedicated MBSR studios—into organic, stone-like spatial nodes connected by fluid circulation.",
+                            text: "Developed as a two-week studio brief, the project paired our studio with an industry colleague designing for luxury wellness brand The Well. We developed schematic interior concepts organized around arrival lockers, ritual showers, warm laconiums, dry saunas, and MBSR studios, connected by fluid circulation and organic, stone-like spatial nodes.",
                             image: "The Well Bathouse/TW - 1.png",
                             num: "01",
                             layout: "left",
@@ -4906,7 +4959,6 @@
                         'archives/art/03.jpeg',
                         'archives/art/04 - !.png',
                         'archives/art/05 - !.jpeg',
-                        'archives/art/5.5.png',
                         'archives/art/06.png',
                         'archives/art/07.jpeg',
                         'archives/art/08 - !.jpeg',
@@ -4927,7 +4979,6 @@
                         'Art 03 — Palette-knife painting of orange; a vivid, gestural study in colour, texture, and surface.',
                         'Art 04 — Topographical drawing exercise; a focused study of contour, terrain, and material trace.',
                         'Art 05 — Aboriginal stamp painting; one bold, expressive mark that won an award in a local art show.',
-                        'Art 5.5 — Personal art study and additional work from the collection.',
                         'Art 06 — Another topographical pen exercise; a more precise exploration of line, depth, and landscape reading.',
                         'Art 07 — Metal relief etching depicting Cain and Abel; a strong figurative study that also won an award locally.',
                         'Art 08 — Painting music squares; a 3x3 grid of compositions, each square representing a different song.',
@@ -5062,7 +5113,7 @@
                         {
                             type: "narrative",
                             title: "LEARNING TO DOCUMENT",
-                            text: "Completed in 2023, this assignment introduced the fundamentals of architectural drafting and the views needed to represent a building clearly. We visited The Wilson in Cheltenham, took site measurements and calculations with laser measures, then developed a rough floor plan into a coordinated drawing set. It was my first time producing professional documentation by hand. Converting my thinking from imperial to metric was a challenge, but these drawings became some of my favorite pieces from the set—and the first step in my journey toward creating professional document sets.",
+                            text: "This assignment introduced architectural drafting through a measured drawing set. We visited the gallery, recorded site measurements, and developed a rough floor plan into coordinated drawings. It was my first professional hand-drawn documentation; adapting from imperial to metric was challenging and laid the foundation for my later technical work.",
                             image: "The Wilson Art Gallery/TWAG - 1.jpeg",
                             num: "01"
                         },
@@ -5146,7 +5197,7 @@
                         {
                             type: "narrative",
                             title: "A FIRST STEP INTO DIGITAL VISUALISATION",
-                            text: "Created in 2025 for an assessment in digital representation and visualisation, this project asked me to recreate Mies van der Rohe's Barcelona Pavilion. Rhino 3D and Twinmotion were both new to me, so learning the tools while developing the project was a steep but genuinely fun learning curve.",
+                            text: "For an assessment in digital representation and visualisation, I recreated Mies van der Rohe's Barcelona Pavilion. Learning Rhino 3D and Twinmotion alongside the design made the project a steep but rewarding challenge.",
                             image: "Barcelona Pavilion/BP - 1.png",
                             num: "01",
                             layout: "left",
@@ -5282,7 +5333,7 @@
                         {
                             type: "narrative",
                             title: "A LIGHTER, SAFER PARISH",
-                            text: "The site was a former parish in Cheltenham, a short walk from campus. My observations highlighted the need for more light and a greater sense of security after dark. I spread the sculptural forms across the site and proposed illuminated tips to make the installation glow at night."
+                            text: "The site was a former parish close to campus. My observations highlighted the need for more light and a greater sense of security after dark. I spread the sculptural forms across the site and proposed illuminated tips to make the installation glow at night."
                         },
                         {
                             type: "narrative",
@@ -5321,7 +5372,7 @@
                         {
                             type: "narrative",
                             title: "A NEW PUBLIC SQUARE",
-                            text: "In 2024, we were asked to imagine a new public square for Cheltenham by renovating Cavendish House, the historic department store beloved by local people. Much of the building had fallen out of use. The challenge was to give it a useful new life while creating a welcoming public place on The Promenade, one of the town's busiest streets."
+                            text: "We were asked to transform Cavendish House, a beloved historic department store that had fallen out of use, into a welcoming public square. The challenge was to give the building a useful new life for local people."
                         },
                         {
                             type: "narrative",
@@ -5369,7 +5420,7 @@
                         {
                             type: "narrative",
                             title: "A HOME BY THE RIVER",
-                            text: "Set beside the river in Stroud, this 2024 project asked me to design a townhome for myself and a roommate. I wanted a simple home that felt at ease in its setting and respected the town's architectural vernacular."
+                            text: "The brief asked me to design a townhome for myself and a roommate. I wanted a simple home that felt at ease in its setting and respected the local architectural vernacular."
                         },
                         {
                             type: "narrative",
@@ -5400,7 +5451,7 @@
                         {
                             type: "narrative",
                             title: "A STUDY IN DETAIL",
-                            text: "Completed in 2025 with my good friend and colleague Kieran Davies, this project studied the German architectural magazine DETAIL. The assignment asked us to analyze a celebrated hotel design and explore how image and text placement can shape the communication and representation of architectural information. We chose the Westminster Bridge Park Plaza Hotel in London, developing the plans and written content and laying them out in a style inspired by DETAIL. For a bit of extra authenticity, we even included German translations as a joke—which gave our professor a good laugh.",
+                            text: "With my friend and colleague Kieran Davies, I analyzed the Westminster Bridge Park Plaza Hotel for a case study inspired by the German magazine DETAIL. We developed plans and text, then arranged them in a magazine-style layout. German translations added as a joke amused our professor.",
                             image: "Detail Mag. Exercise/DME - 1.png",
                             num: "01"
                         },
@@ -5826,6 +5877,13 @@
                                     <span><b>Location</b> ${data.location}</span>
                                     <span><b>Year</b> ${data.year}</span>
                                 </div>
+                                ${data.documents ? `
+                                    <div class="story-document-links" aria-label="Project documents">
+                                        ${data.documents.map(document => `
+                                            <a href="${document.href}" target="_blank" rel="noopener noreferrer" class="btn-download-cv">${document.label}</a>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
                             </div>
                         </header>
                     `;
